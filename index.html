@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カサブランカ シュガーフラワーレッスン | 詳細案内のお手紙</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light:   #FAF9F6;
+      --bg-cream:   #F5F2ED;
+      --text-dark:  #1C1A17;
+      --text-mid:   #4A4642;
+      --accent:     #B0947A;
+      --gold:       #C9B294;
+      --line:       rgba(176,148,122,0.25);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Serif JP', serif;
+      background-color: var(--bg-light);
+      color: var(--text-mid);
+      line-height: 2.2;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      padding: 40px 20px;
+    }
+    
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        background-color: #fff;
+      }
+    }
+
+    .en { font-family: 'Cormorant Garamond', serif; }
+
+    /* 手紙のフレーム（外枠） */
+    .letter-container {
+      width: 100%;
+      max-width: 680px;
+      background: #FFFFFF;
+      padding: 70px 50px;
+      box-shadow: 0 15px 50px rgba(176, 148, 122, 0.08); /* 柔らかな影 */
+      position: relative;
+      border: 1px solid var(--line);
+      overflow: hidden; /* コンテナからはみ出る背景画像をカット */
+    }
+
+    /* 手紙の内枠（エレガントな二重線の演出） */
+    .letter-container::after {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(201,178,148,0.2);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* 背景としての画像 */
+    .letter-bg {
+      position: absolute;
+      top: 0; 
+      left: 0; 
+      width: 100%; 
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.12; /* 透かしとして使用 */
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (max-width: 600px) {
+      .letter-container {
+        padding: 60px 24px;
+        box-shadow: none;
+        border: none;
+      }
+      .letter-container::after {
+        display: none; /* スマホでは内枠を消して広く使う */
+      }
+    }
+
+    /* 手紙のヘッダー装飾 */
+    .letter-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      position: relative;
+      z-index: 1;
+    }
+    .letter-header .en {
+      font-size: 1.3rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      font-style: italic;
+    }
+    .header-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.2rem auto 0;
+    }
+
+    /* メインコンテンツエリア */
+    .letter-content {
+      max-width: 500px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1; /* 背景より上に */
+    }
+
+    /* 挿絵用画像のスタイル */
+    .letter-illustration {
+      width: 100%;
+      max-width: 100%;
+      margin: 1.5rem auto 3rem;
+      display: block;
+      border-radius: 2px; /* 少しだけ丸み */
+      box-shadow: 0 8px 24px rgba(176,148,122,0.15); /* 本文になじむ影 */
+    }
+    .letter-illustration.small {
+      max-width: 140px;
+      margin: 2rem auto;
+      box-shadow: none;
+      opacity: 0.85; /* 少し控えめに */
+    }
+
+    /* テキストのメリハリ設定 */
+    .letter-content p {
+      margin-bottom: 2.8rem;
+      font-size: 0.95rem;
+      color: var(--text-mid);
+    }
+    @media (min-width: 600px) {
+      .letter-content p { font-size: 1.05rem; }
+    }
+
+    /* リード文（印象付ける大きな文字） */
+    .lead {
+      color: var(--text-dark) !important;
+      font-size: 1.05rem !important;
+      line-height: 2.1;
+    }
+    @media (min-width: 600px) {
+      .lead { font-size: 1.15rem !important; }
+    }
+    .emoji-highlight {
+      font-size: 1.3rem;
+      color: var(--accent);
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+
+    /* 引用・ハイライト的なボックス */
+    .quote-box {
+      background: rgba(245,242,237, 0.9); /* 少し透けさせて重くならないように */
+      padding: 1.8rem 1.6rem;
+      border-left: 2px solid var(--gold);
+      margin-bottom: 2.8rem;
+      font-size: 0.92rem;
+      color: var(--text-mid);
+      position: relative;
+    }
+    @media (min-width: 600px) {
+      .quote-box { padding: 2rem 2.2rem; font-size: 1rem; }
+    }
+    .quote-text {
+      display: inline-block;
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin: 0.6rem 0;
+      font-weight: 400;
+    }
+    @media (min-width: 600px) {
+      .quote-text { font-size: 1.2rem; }
+    }
+
+    /* リスト（変化の箇条書き）のリッチなコンテナ */
+    .changes-box {
+      margin: 3.5rem 0;
+      padding: 2.4rem 1.5rem;
+      background: rgba(176,148,122,0.06); /* accentの極薄敷き色 */
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    @media (min-width: 600px) {
+      .changes-box { padding: 2.8rem 2.4rem; }
+    }
+    .changes-title {
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.15em;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-weight: 400;
+    }
+    .rich-list {
+      padding: 0;
+    }
+    .rich-list li {
+      list-style: none;
+      margin-bottom: 1.2rem;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      line-height: 1.8;
+      color: var(--text-dark);
+    }
+    @media (min-width: 600px) {
+      .rich-list li { font-size: 1.05rem; }
+    }
+    .rich-list li:last-child { margin-bottom: 0; }
+    .rich-list li span {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+      flex-shrink: 0;
+    }
+
+    /* 装飾テキスト */
+    .underline {
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 2px;
+      color: var(--text-dark);
+    }
+    .accent-text {
+      color: var(--accent);
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+    @media (min-width: 600px) {
+      .accent-text { font-size: 1.15rem; }
+    }
+
+    .content-divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(201,178,148,0.4);
+      margin: 4.5rem auto 3.5rem;
+    }
+
+    .closing {
+      margin-top: 4rem;
+      text-align: center;
+      font-size: 0.85em !important;
+      color: #888 !important;
+    }
+    @media (min-width: 600px) {
+      .closing { font-size: 0.9rem !important; }
+    }
+
+    /* ふんわりと浮かび上がるアニメーション */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 順番に表示させるための遅延（画像も混ざるので細かく） */
+    .p-1 { animation-delay: 0.2s; }
+    .p-2 { animation-delay: 0.6s; }
+    .p-3 { animation-delay: 1.2s; }
+    .p-4 { animation-delay: 1.8s; }
+    .p-5 { animation-delay: 2.4s; }
+    .p-6 { animation-delay: 3.0s; }
+    .p-7 { animation-delay: 3.6s; }
+    .p-8 { animation-delay: 4.2s; }
+    .p-9 { animation-delay: 4.8s; }
+    .p-10 { animation-delay: 5.4s; }
+    .p-11 { animation-delay: 6.0s; }
+
+  </style>
+</head>
+<body>
+
+  <main class="letter-container">
+    
+    <!-- 背景テクスチャとして配置（ファイル名から背景と推測） -->
+    <img src="images/gemnihaikei.png" alt="" class="letter-bg">
+
+    <!-- カリグラフィー風のレターヘッダー装飾 -->
+    <div class="letter-header fade-in">
+      <span class="en">A little story for you</span>
+      <div class="header-divider"></div>
+    </div>
+
+    <div class="letter-content">
+      
+      <!-- 冒頭のメインビジュアルとしての写真 -->
+      <img src="images/IMG_9660-2.light.webp" alt="カサブランカ" class="letter-illustration fade-in p-1">
+
+      <p class="lead fade-in p-2">
+        <span class="emoji-highlight">そうですよね😌</span><br>
+        まだピンとこない、という方も<br>とても自然です。
+      </p>
+
+      <div class="quote-box fade-in p-3">
+        最初から<br>
+        <span class="quote-text">「お花がきっかけで人生が変わる」</span><br>
+        と言われても、<br>
+        少し大きく感じますよね。
+      </div>
+
+      <p class="fade-in p-4">
+        でも実際には、<br>
+        そんなに特別なことから始まるわけではありません。
+      </p>
+
+      <!-- 中間のイメージ挿絵 -->
+      <img src="images/Gemini_Generated_Image_ehl5h8ehl5h8ehl5.png" alt="イメージ" class="letter-illustration fade-in p-5">
+
+      <!-- 箇条書きをリッチなカード表現に -->
+      <div class="changes-box fade-in p-6">
+        <p class="changes-title">たとえば、こんな小さな変化から</p>
+        <ul class="rich-list">
+          <li><span>✦</span>自分の手で思った以上にきれいに作れた</li>
+          <li><span>✦</span>夢中になれる時間ができた</li>
+          <li><span>✦</span>飾りたくなる作品ができた</li>
+          <li><span>✦</span>もっとやってみたい気持ちが出てきた</li>
+        </ul>
+      </div>
+
+      <p class="fade-in p-7">
+        そんな小さな変化の積み重ねで、<br>
+        気づいたら世界が広がっていた、<br>
+        ということもよくあります。
+      </p>
+
+      <div class="content-divider fade-in p-8"></div>
+
+      <!-- 横長の調整済み写真を配置 -->
+      <img src="images/yokotyousei-2.hq.webp" alt="制作イメージ" class="letter-illustration fade-in p-8">
+
+      <p class="fade-in p-9">
+        今回のカサブランカレッスンも、<br>
+        いきなり特別な人になるためのものではなくて、<br>
+        <span class="underline">まずは一輪を丁寧に仕立ててみるところ</span><br>
+        から始まります。
+      </p>
+
+      <p class="fade-in p-10">
+        だから今は、<br>
+        <span class="accent-text">「なんとなく気になるかも」</span><br>
+        くらいでも大丈夫です。
+      </p>
+
+      <!-- 最後のメッセージ -->
+      <p class="fade-in p-11 closing">
+        このあと、<br>
+        どんなレッスンなのか、<br>
+        どう進むのかもわかりやすくお届けしていきますね。
+      </p>
+
+      <!-- 結びの飾りのような小さな画像 -->
+      <img src="images/sirimokasa.png" alt="飾り" class="letter-illustration small fade-in p-11">
+
+    </div>
+  </main>
+
+  <!-- プレビュー用の不要な一時ファイルがもし残っていれば後で削除 -->
+</body>
+</html>
